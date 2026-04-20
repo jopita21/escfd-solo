@@ -1,0 +1,25 @@
+php artisan serve 
+npm run dev
+
+
+
+// 2. Create Initial Admin User
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@escfd.com'],
+            [
+                'name' => 'Admin Utama',
+                'password' => Hash::make('password'),
+            ]
+        );
+        $admin->assignRole('admin');
+
+        // 3. Create Initial Pimpinan User
+        $pimpinan = User::firstOrCreate(
+            ['email' => 'pimpinan@escfd.com'],
+            [
+                'name' => 'Pimpinan Dinas',
+                'password' => Hash::make('password'),
+            ]
+        );
+        $pimpinan->assignRole('pimpinan');
+    }
